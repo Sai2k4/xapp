@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Text-only Tweets</title>
+    <style>
+        body {
+            background-color: #f0f4f8;
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        h2, h3 {
+            color: #2c3e50;
+        }
+
+        .btn {
+            background-color: #3498db;
+            color: white;
+            padding: 8px 12px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .btn:hover {
+            background-color: #2980b9;
+        }
+
+        .card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0px 2px 5px rgba(0,0,0,0.1);
+        }
+
+        input {
+            padding: 6px;
+            width: 250px;
+        }
+
+        button {
+            padding: 6px 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>📝 Text-only Tweets</h2>
+
+<a class="btn" href="/fetch">⬇ Fetch Latest Tweets</a>
+
+<hr>
+
+<h3>💬 Page Comments</h3>
+
+<form method="post">
+    <input name="page_comment" placeholder="Write a page comment">
+    <button>Add</button>
+</form>
+
+<ul>
+{% for c in page_comments %}
+    <li>➡ {{ c.text }}</li>
+{% endfor %}
+</ul>
+
+<hr>
+
+<h3>📌 Posts</h3>
+
+{% for p in posts.items %}
+<div class="card">
+
+    <p>{{ p.text | e }}</p>
+
+    <!-- COMMENT BOX FOR THIS TWEET -->
+    <form method="post">
+        <input type="hidden" name="post_id" value="{{ p.id }}">
+        <input name="post_comment" placeholder="Write comment">
+        <button>Add</button>
+    </form>
+
+    <!-- SHOW COMMENTS FOR THIS TWEET -->
+    <ul>
+    {% for c in post_comments %}
+        {% if c.post_id == p.id %}
+            <li>➡ {{ c.text }}</li>
+        {% endif %}
+    {% endfor %}
+    </ul>
+
+</div>
+{% endfor %}
+
+<div>
+{% if posts.has_prev %}
+    <a class="btn" href="?page={{ posts.prev_num }}">⬅ Previous</a>
+{% endif %}
+
+{% if posts.has_next %}
+    <a class="btn" href="?page={{ posts.next_num }}">Next ➡</a>
+{% endif %}
+</div>
+
+</body>
+</html>
